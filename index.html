@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Adreana</title>
+    
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías elegantes y románticas (Playfair Display, Lora, Great Vibes y Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti para efectos de celebración -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           VARIABLES DE DISEÑO Y PALETA DE COLORES CÁLIDA / ROMÁNTICA
+           ========================================================================== */
+        :root {
+            --bg-cream: #FDF8F5;
+            --paper-white: #FFFDFB;
+            --rose-pastel: #F4D8DC;
+            --rose-deep: #B76E79;
+            --wine-dark: #5C2232;
+            --gold-accent: #C5A059;
+            --gold-light: #E8D5B5;
+            --text-dark: #3D2B2E;
+            --text-muted: #7A5C61;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(244, 216, 220, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(232, 213, 181, 0.45) 0%, transparent 45%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', 'Lora', serif;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ==========================================================================
+           ETAPA 1 & 2: ESCENARIO DE CONSTRUCCIÓN DEL PASTEL DE CUMPLEAÑOS
+           ========================================================================== */
+        .stage-container {
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 20;
+        }
+
+        .cake-stage-box {
+            position: relative;
+            width: 300px;
+            height: 290px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 18px;
+        }
+
+        /* Plato dorado del pastel */
+        .cake-plate {
+            width: 270px;
+            height: 16px;
+            background: linear-gradient(90deg, #C5A059 0%, #F3E5C2 35%, #D4B475 65%, #B89047 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(92, 34, 50, 0.2), 0 3px 0 #9E7B38;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Capas del pastel con animación de caída suave */
+        .cake-layer {
+            opacity: 0;
+            transform: translateY(-70px) scale(0.88);
+            transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .cake-layer.built {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Base de bizcocho inferior */
+        .cake-tier-bottom {
+            width: 220px;
+            height: 68px;
+            background: linear-gradient(180deg, #F7D1D7 0%, #E8AEB8 60%, #DC9AA6 100%);
+            border-radius: 14px 14px 8px 8px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 -8px 14px rgba(183, 110, 121, 0.25), 0 4px 10px rgba(61, 43, 46, 0.1);
+            position: relative;
+            margin-bottom: -4px;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        /* Relleno interior decorativo */
+        .cake-tier-bottom::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: #FFFDFB;
+            opacity: 0.75;
+        }
+
+        /* Piso superior con glaseado cremoso */
+        .cake-tier-top {
+            width: 168px;
+            height: 58px;
+            background: linear-gradient(180deg, #FFFDFB 0%, #FCECEF 75%, #F4D8DC 100%);
+            border-radius: 14px 14px 6px 6px;
+            border: 2px solid #F4D8DC;
+            box-shadow: 0 5px 12px rgba(92, 34, 50, 0.12);
+            position: relative;
+            margin-bottom: -4px;
+            z-index: 3;
+        }
+
+        /* Gotas de crema/glaseado cayendo */
+        .frosting-drips {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 24px;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 6px;
+        }
+
+        .drip {
+            width: 16px;
+            background: linear-gradient(180deg, #F4D8DC 0%, #E5A9B4 100%);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 2px 4px rgba(183, 110, 121, 0.2);
+        }
+
+        /* Decoración de fresas, perlas doradas y chispas */
+        .cake-decorations {
+            position: relative;
+            width: 160px;
+            height: 28px;
+            margin-bottom: -6px;
+            z-index: 4;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        .strawberry {
+            font-size: 22px;
+            filter: drop-shadow(0 3px 4px rgba(92, 34, 50, 0.25));
+            transform: translateY(2px);
+        }
+
+        .gold-pearl {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFF7D6, #C5A059);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            margin-bottom: 4px;
+        }
+
+        /* Vela en la cima del pastel */
+        .cake-candle-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: -4px;
+            z-index: 5;
+        }
+
+        /* Brillo dorado al completar el pastel */
+        .cake-glow {
+            animation: cakeCelebrationGlow 2.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes cakeCelebrationGlow {
+            0% { filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.25)); }
+            100% { filter: drop-shadow(0 0 24px rgba(197, 160, 89, 0.65)); }
+        }
+
+        /* Banner brillante "¡Feliz Cumpleaños, ADREANA!" */
+        .birthday-banner-title {
+            background: linear-gradient(135deg, #5C2232 0%, #9E3B53 45%, #C5A059 75%, #5C2232 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 4s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            to { background-position: 200% center; }
+        }
+
+        /* ==========================================================================
+           ETAPA 3: CAJA DE REGALO INTERACTIVA ("PARA TI, PRECIOSA")
+           ========================================================================== */
+        .gift-box-scene {
+            perspective: 1100px;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-box-scene:hover {
+            transform: scale(1.03) translateY(-4px);
+        }
+
+        .gift-box-wrapper {
+            position: relative;
+            width: 260px;
+            height: 240px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            transition: width 0.7s ease, height 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Tapa de la caja con lazo */
+        .gift-lid {
+            position: absolute;
+            top: 24px;
+            width: 276px;
+            height: 50px;
+            background: linear-gradient(135deg, #8E354A 0%, #5C2232 100%);
+            border-radius: 10px;
+            border: 2px solid #D4B475;
+            box-shadow: 0 10px 20px rgba(92, 34, 50, 0.25);
+            z-index: 6;
+            transform-origin: left bottom;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        /* Cinta vertical de la tapa */
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 100%;
+            background: linear-gradient(90deg, #B89047, #F3E5C2, #C5A059);
+        }
+
+        /* Moño dorado superior */
+        .gift-bow {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            width: 42px;
+            height: 28px;
+            border: 5px solid #D4B475;
+            background: radial-gradient(circle, #FFF7D6, #C5A059);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-18deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .gift-bow::after {
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(18deg);
+            margin-left: -4px;
+        }
+
+        /* Cuerpo principal de la caja */
+        .gift-body {
+            position: relative;
+            width: 254px;
+            height: 170px;
+            background: linear-gradient(160deg, #752B3E 0%, #5C2232 100%);
+            border-radius: 0 0 16px 16px;
+            border: 2px solid #D4B475;
+            border-top: none;
+            box-shadow: 0 22px 45px rgba(92, 34, 50, 0.28);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Cinta vertical del cuerpo (se desvanece al abrir para dejar ver el fondo) */
+        .gift-body::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 100%;
+            background: linear-gradient(90deg, #B89047, #F3E5C2, #C5A059);
+            opacity: 0.92;
+            z-index: 2;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Etiqueta elegante en la caja: "Para ti, preciosa" */
+        .gift-tag {
+            position: relative;
+            z-index: 3;
+            background: #FFFDFB;
+            border: 2px solid #C5A059;
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Fondo interior visible al abrir la caja de regalo */
+        .gift-box-interior {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            /* Efecto de profundidad 3D de las 4 paredes y el fondo de la caja */
+            background:
+                radial-gradient(circle at center, #FFFDFB 0%, #FCECEF 48%, #E6B8C2 78%, #8E354A 100%);
+            box-shadow:
+                inset 0 0 0 14px rgba(92, 34, 50, 0.88),
+                inset 0 0 38px rgba(61, 43, 46, 0.65);
+            transition: opacity 0.7s ease 0.25s;
+        }
+
+        /* Líneas diagonales de perspectiva hacia el fondo de la caja */
+        .gift-box-interior::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 2px dashed rgba(197, 160, 89, 0.75);
+            border-radius: 8px;
+            box-shadow: inset 0 10px 25px rgba(92, 34, 50, 0.22);
+            pointer-events: none;
+        }
+
+        /* Resplandor interior cuando la caja se abre */
+        .gift-inner-glow {
+            position: absolute;
+            top: 48px;
+            width: 210px;
+            height: 55px;
+            background: radial-gradient(ellipse at center, #FFF7D6 0%, rgba(255, 215, 102, 0.6) 50%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 3;
+            transition: opacity 0.5s ease, transform 0.6s ease;
+        }
+
+        /* Estado abierto de la caja: vista cenital hacia el fondo interior */
+        .gift-box-wrapper.opened {
+            width: 310px;
+            height: 295px;
+        }
+
+        .gift-box-wrapper.opened .gift-lid {
+            transform: translate(-55px, -85px) rotate(-38deg);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .gift-box-wrapper.opened .gift-inner-glow {
+            opacity: 1;
+            transform: translateY(-25px) scale(1.3);
+        }
+
+        .gift-box-wrapper.opened .gift-body {
+            width: 296px;
+            height: 256px;
+            border-radius: 18px;
+            border: 4px solid #D4B475;
+            box-shadow: 0 28px 60px rgba(92, 34, 50, 0.35), 0 0 0 6px rgba(232, 213, 181, 0.45);
+        }
+
+        .gift-box-wrapper.opened .gift-body::before {
+            opacity: 0;
+        }
+
+        .gift-box-wrapper.opened .gift-tag {
+            opacity: 0;
+            transform: scale(0.7);
+            pointer-events: none;
+        }
+
+        .gift-box-wrapper.opened .gift-box-interior {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gift-box-scene:hover {
+            transform: scale(1.04) translateY(-4px);
+        }
+
+        .gift-box-wrapper {
+            position: relative;
+            width: 230px;
+            height: 210px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Tapa de la caja con lazo */
+        .gift-lid {
+            position: absolute;
+            top: 28px;
+            width: 246px;
+            height: 46px;
+            background: linear-gradient(135deg, #8E354A 0%, #5C2232 100%);
+            border-radius: 10px;
+            border: 2px solid #D4B475;
+            box-shadow: 0 10px 20px rgba(92, 34, 50, 0.25);
+            z-index: 6;
+            transform-origin: left bottom;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        /* Cinta vertical de la tapa */
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 100%;
+            background: linear-gradient(90deg, #B89047, #F3E5C2, #C5A059);
+        }
+
+        /* Moño dorado superior */
+        .gift-bow {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-bow::before,
+        .gift-bow::after {
+            content: '';
+            width: 40px;
+            height: 26px;
+            border: 5px solid #D4B475;
+            background: radial-gradient(circle, #FFF7D6, #C5A059);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-18deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .gift-bow::after {
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(18deg);
+            margin-left: -4px;
+        }
+
+        /* Cuerpo principal de la caja */
+        .gift-body {
+            position: relative;
+            width: 224px;
+            height: 146px;
+            background: linear-gradient(160deg, #752B3E 0%, #5C2232 100%);
+            border-radius: 0 0 14px 14px;
+            border: 2px solid #D4B475;
+            border-top: none;
+            box-shadow: 0 22px 45px rgba(92, 34, 50, 0.28);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Cinta vertical del cuerpo */
+        .gift-body::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 100%;
+            background: linear-gradient(90deg, #B89047, #F3E5C2, #C5A059);
+            opacity: 0.92;
+            z-index: 1;
+        }
+
+        /* Etiqueta elegante en la caja: "Para ti, preciosa" */
+        .gift-tag {
+            position: relative;
+            z-index: 3;
+            background: #FFFDFB;
+            border: 2px solid #C5A059;
+            padding: 10px 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+        }
+
+        /* Resplandor interior cuando la caja se abre */
+        .gift-inner-glow {
+            position: absolute;
+            top: 52px;
+            width: 190px;
+            height: 50px;
+            background: radial-gradient(ellipse at center, #FFF7D6 0%, rgba(255, 215, 102, 0.6) 50%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 3;
+            transition: opacity 0.5s ease, transform 0.6s ease;
+        }
+
+        /* Estado abierto de la caja */
+        .gift-box-wrapper.opened .gift-lid {
+            transform: translate(-38px, -68px) rotate(-32deg);
+        }
+
+        .gift-box-wrapper.opened .gift-inner-glow {
+            opacity: 1;
+            transform: translateY(-22px) scale(1.25);
+        }
+
+        /* ==========================================================================
+           GLOBOS Y ARTÍCULOS DE MAQUILLAJE FLOTANDO EN EL FONDO
+           ========================================================================== */
+        #celebration-sky-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+
+        .floating-balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 48px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            box-shadow: inset -6px -8px 14px rgba(0,0,0,0.12), inset 6px 8px 14px rgba(255,255,255,0.45);
+            animation: balloonRise linear forwards;
+        }
+
+        .floating-balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -36px;
+            left: 50%;
+            width: 1.5px;
+            height: 36px;
+            background: rgba(197, 160, 89, 0.65);
+        }
+
+        @keyframes balloonRise {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-4deg);
+                opacity: 0.95;
+            }
+            50% {
+                transform: translateY(-55vh) translateX(18px) rotate(5deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-125vh) translateX(-14px) rotate(-4deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-glam-item {
+            position: absolute;
+            bottom: -70px;
+            user-select: none;
+            filter: drop-shadow(0 6px 10px rgba(92, 34, 50, 0.16));
+            animation: glamFloatUp ease-in-out infinite;
+        }
+
+        @keyframes glamFloatUp {
+            0% {
+                transform: translateY(0) rotate(-12deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.92;
+            }
+            85% {
+                opacity: 0.88;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(16deg) scale(1.08);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           PARTÍCULAS DE FONDO (CORAZONES Y DESTELLOS SUTILES)
+           ========================================================================== */
+        #floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -30px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.45;
+            }
+            80% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           DISEÑO Y ANIMACIÓN DEL SOBRE 3D
+           ========================================================================== */
+        .envelope-scene {
+            perspective: 1200px;
+            z-index: 20;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(145deg, #F5E1E4, #EBD0D5);
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(92, 34, 50, 0.18), 0 0 0 1px rgba(197, 160, 89, 0.3);
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 420px;
+                height: 280px;
+            }
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        /* Solapa superior del sobre */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #E8C3C9 0%, #DFB3BA 100%);
+            clip-path: polygon(0 0, 50% 56%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+            z-index: 5;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* Solapas laterales e inferior del sobre */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            border-radius: 12px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #F7E7EA 48%, rgba(0,0,0,0.04) 50%, transparent 50%);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #F3DDE1 48%, rgba(0,0,0,0.04) 50%, transparent 50%);
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #EBD0D5 0%, #F4DFE2 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 4;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        /* Tarjeta asomándose dentro del sobre */
+        .envelope-card-preview {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 8%;
+            height: 82%;
+            background: var(--paper-white);
+            border-radius: 8px;
+            border: 1px solid var(--gold-light);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+        }
+
+        /* Sello de lacre dorado/vino */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #8E354A, #5C2232);
+            border: 3px solid #D4B475;
+            box-shadow: 0 6px 15px rgba(92, 34, 50, 0.4), inset 0 2px 5px rgba(255,255,255,0.25);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F5E6C8;
+            transition: transform 0.5s ease, opacity 0.4s ease;
+        }
+
+        .wax-seal-pulse {
+            animation: sealPulse 2.2s infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 6px 15px rgba(92, 34, 50, 0.4), 0 0 0 0 rgba(197, 160, 89, 0.5); }
+            50% { box-shadow: 0 6px 20px rgba(92, 34, 50, 0.5), 0 0 0 12px rgba(197, 160, 89, 0); }
+        }
+
+        /* Estados cuando se abre el sobre */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .envelope-card-preview {
+            transform: translateY(-130px);
+        }
+
+        /* ==========================================================================
+           CARTA DESPLEGADA Y ESTILOS EDITORIALES
+           ========================================================================== */
+        .letter-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px) scale(0.97);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
+        }
+
+        .letter-container.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .paper-sheet {
+            background-color: var(--paper-white);
+            background-image: linear-gradient(to bottom, rgba(197, 160, 89, 0.05) 1px, transparent 1px);
+            background-size: 100% 32px;
+            box-shadow: 
+                0 25px 60px -15px rgba(92, 34, 50, 0.14),
+                0 0 0 1px rgba(197, 160, 89, 0.35);
+            position: relative;
+        }
+
+        .paper-inner-border {
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            position: relative;
+        }
+
+        /* Esquinas decorativas doradas */
+        .corner-ornament {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: var(--gold-accent);
+            pointer-events: none;
+        }
+        .corner-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+        .corner-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+        .corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+        .corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+
+        /* ==========================================================================
+           MARCOS ESTILO POLAROID PARA RECUERDOS
+           ========================================================================== */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 12px 12px 34px 12px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(61, 43, 46, 0.12), 0 1px 4px rgba(0,0,0,0.06);
+            border: 1px solid #F0E6E2;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.05) !important;
+            box-shadow: 0 18px 35px rgba(92, 34, 50, 0.18);
+            z-index: 15;
+        }
+
+        /* ==========================================================================
+           VELA INTERACTIVA DE CUMPLEAÑOS
+           ========================================================================== */
+        .candle-flame {
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at bottom, #FFF7D6 0%, #FFB703 55%, #FB8500 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 18px #FFB703, 0 0 35px rgba(251, 133, 0, 0.6);
+            animation: flicker 1.2s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0.1) translateY(10px);
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            50% { transform: scale(1.06, 0.96) rotate(2deg); opacity: 1; }
+            100% { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.9; }
+        }
+
+        .smoke-puff {
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+        }
+
+        .smoke-puff.active {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-45px) scale(1.8); }
+        }
+
+        /* Resaltado sutil para campos editables directamente en pantalla */
+        [contenteditable="true"]:focus {
+            outline: 2px dashed var(--gold-accent);
+            background-color: rgba(244, 216, 220, 0.25);
+            border-radius: 4px;
+            padding: 0 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-8 selection:bg-[#F4D8DC] selection:text-[#5C2232]">
+
+    <!-- Lienzo de partículas flotantes de fondo -->
+    <div id="floating-particles" aria-hidden="true"></div>
+
+    <!-- Capa dinámica para globos y maquillaje flotando al abrir el regalo -->
+    <div id="celebration-sky-layer" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         ETAPA 1 & 2: CREACIÓN DEL PASTEL -> CELEBRACIÓN "¡FELIZ CUMPLEAÑOS, ADREANA!"
+         ====================================================================== -->
+    <section id="cake-celebration-screen" class="stage-container flex flex-col items-center justify-center min-h-[88vh] w-full max-w-2xl text-center px-4">
+        
+        <!-- Encabezado Etapa 1 (Se transforma en Etapa 2 al terminar el pastel) -->
+        <div id="stage1-header" class="mb-4 space-y-2 transition-all duration-500">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/80 border border-[#E8D5B5] uppercase tracking-[0.22em] text-[11px] font-semibold text-[#B76E79] shadow-sm">
+                Paso 1 · Preparando una sorpresa dulce
+            </span>
+            <h1 class="font-playfair text-3xl sm:text-4xl font-bold text-[#5C2232]">
+                Armemos tu pastel de cumpleaños
+            </h1>
+            <p class="text-sm text-[#7A5C61] max-w-md mx-auto">
+                Sigue los pasos para hornear y decorar este pastel especial antes de celebrar.
+            </p>
+        </div>
+
+        <!-- Encabezado Etapa 2 (Oculto hasta que el pastel esté completo) -->
+        <div id="stage2-header" class="hidden mb-4 space-y-2">
+            <span class="inline-block px-4 py-1 rounded-full bg-[#FFFDFB] border border-[#C5A059] uppercase tracking-[0.25em] text-xs font-semibold text-[#C5A059] shadow-sm">
+                ✨ Hoy es tu día especial ✨
+            </span>
+            <h1 class="font-playfair text-4xl sm:text-6xl font-bold birthday-banner-title leading-tight py-1">
+                ¡Feliz Cumpleaños, ADREANA!
+            </h1>
+            <p id="stage2-subtitle" class="font-serif-elegant italic text-xl sm:text-2xl text-[#5C2232]">
+                Cierra los ojos, pide un deseo y sopla la vela...
+            </p>
+        </div>
+
+        <!-- Escenario Visual del Pastel Construible -->
+        <div id="cake-visual-wrapper" class="cake-stage-box my-2 select-none">
+            
+            <!-- Capa 3: Vela encendida y decoración superior -->
+            <div id="layer-candle" class="cake-layer cake-candle-group">
+                <div id="stage-candle-smoke" class="smoke-puff text-gray-400 text-lg mb-0.5">☁️</div>
+                <div id="stage-candle-flame" class="candle-flame mb-1"></div>
+                <div class="w-[2px] h-2 bg-[#3D2B2E]"></div>
+                <div class="w-4 h-12 rounded-t-sm bg-gradient-to-r from-[#FFFDFB] via-[#C5A059] to-[#E8D5B5] border border-[#C5A059]/60 shadow-sm"></div>
+            </div>
+
+            <!-- Capa 3b: Fresas y perlas doradas -->
+            <div id="layer-decor" class="cake-layer cake-decorations">
+                <span class="strawberry">🍓</span>
+                <span class="gold-pearl"></span>
+                <span class="strawberry text-2xl">🍓</span>
+                <span class="gold-pearl"></span>
+                <span class="strawberry">🍓</span>
+            </div>
+
+            <!-- Capa 2: Piso superior con crema y glaseado -->
+            <div id="layer-cream" class="cake-layer cake-tier-top">
+                <div class="frosting-drips">
+                    <div class="drip h-4"></div>
+                    <div class="drip h-6"></div>
+                    <div class="drip h-3.5"></div>
+                    <div class="drip h-5"></div>
+                    <div class="drip h-4"></div>
+                    <div class="drip h-6"></div>
+                </div>
+            </div>
+
+            <!-- Capa 1: Base de bizcocho -->
+            <div id="layer-sponge" class="cake-layer cake-tier-bottom">
+                <div class="w-full flex justify-around pt-2 px-3 opacity-80">
+                    <span class="gold-pearl"></span>
+                    <span class="gold-pearl"></span>
+                    <span class="gold-pearl"></span>
+                    <span class="gold-pearl"></span>
+                    <span class="gold-pearl"></span>
+                </div>
+            </div>
+
+            <!-- Plato base siempre visible -->
+            <div class="cake-plate"></div>
+        </div>
+
+        <!-- Controles Etapa 1: Botones secuenciales para armar el pastel -->
+        <div id="stage1-controls" class="mt-4 flex flex-col items-center gap-3 w-full max-w-md">
+            <!-- Barra de progreso sutil -->
+            <div class="w-64 h-2 bg-[#F4D8DC]/60 rounded-full overflow-hidden border border-[#E8D5B5]">
+                <div id="cake-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#B76E79] to-[#C5A059] transition-all duration-500"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1">
+                <button id="btn-step-sponge" class="px-5 py-3 rounded-full bg-gradient-to-r from-[#5C2232] to-[#8E354A] hover:from-[#4A1A27] hover:to-[#78293C] text-white text-sm font-medium shadow-md transition transform active:scale-95 cursor-pointer">
+                    1. Agregar bizcocho 🍰
+                </button>
+                <button id="btn-step-cream" disabled class="px-5 py-3 rounded-full bg-white/70 text-[#7A5C61] border border-[#E8D5B5] text-sm font-medium opacity-50 cursor-not-allowed transition transform active:scale-95">
+                    2. Poner crema 🍦
+                </button>
+                <button id="btn-step-decor" disabled class="px-5 py-3 rounded-full bg-white/70 text-[#7A5C61] border border-[#E8D5B5] text-sm font-medium opacity-50 cursor-not-allowed transition transform active:scale-95">
+                    3. Decorar y encender vela 🍓🕯️
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles Etapa 2: Soplar vela y avanzar a la carta -->
+        <div id="stage2-controls" class="hidden mt-5 flex flex-col items-center gap-4 w-full max-w-lg">
+            <div id="stage2-wish-alert" class="hidden px-5 py-3 rounded-2xl bg-white/90 border border-[#C5A059] shadow-sm">
+                <p class="font-script text-3xl text-[#5C2232]">✨ ¡Deseo concedido, Adreana! ✨</p>
+                <p class="text-xs sm:text-sm text-[#7A5C61]">Ahora abre el sobre especial que preparé para ti.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-stage2-blow" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#C5A059] to-[#B08940] hover:from-[#B58E47] hover:to-[#9C7632] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#C5A059]/30 transition transform active:scale-95 cursor-pointer flex items-center gap-2">
+                    <span>🌬️ Soplar la vela</span>
+                </button>
+
+                <button id="btn-go-to-envelope" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#5C2232] to-[#8E354A] hover:from-[#4A1A27] hover:to-[#78293C] text-[#FFFDFB] font-medium text-sm sm:text-base shadow-lg shadow-[#5C2232]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2">
+                    <span>🎁 Ver tu sorpresa especial</span>
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ======================================================================
+         ETAPA 3: CAJA DE REGALO INTERACTIVA ("PARA TI, PRECIOSA")
+         ====================================================================== -->
+    <section id="gift-box-screen" class="hidden stage-container flex-col items-center justify-center min-h-[88vh] w-full max-w-2xl text-center px-4">
+        
+        <div class="mb-6 space-y-2">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/85 border border-[#E8D5B5] uppercase tracking-[0.24em] text-[11px] font-semibold text-[#B76E79] shadow-sm">
+                Un detalle lleno de cariño
+            </span>
+            <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-[#5C2232]">
+                Tengo un regalo para ti
+            </h2>
+            <p id="gift-instruction-text" class="text-sm sm:text-base text-[#7A5C61]">
+                Toca la caja de regalo para descubrir lo que hay dentro
+            </p>
+        </div>
+
+        <!-- Caja de Regalo 3D Interactiva -->
+        <div id="gift-box-trigger" class="gift-box-scene my-4 select-none" role="button" tabindex="0" aria-label="Abrir caja de regalo">
+            <div id="gift-box-wrapper" class="gift-box-wrapper">
+                <!-- Tapa con moño dorado -->
+                <div class="gift-lid">
+                    <div class="gift-bow"></div>
+                </div>
+
+                <!-- Resplandor interior al abrirse -->
+                <div class="gift-inner-glow"></div>
+
+                <!-- Cuerpo de la caja con la frase "Para ti, preciosa" y vista al fondo interior -->
+                <div class="gift-body">
+                    <div class="gift-tag">
+                        <p class="font-script text-3xl sm:text-4xl text-[#5C2232] leading-none">
+                            Para ti, preciosa
+                        </p>
+                    </div>
+
+                    <!-- Fondo interior de la caja de regalo (visible al abrirla) -->
+                    <div id="gift-box-interior" class="gift-box-interior">
+                        <div class="flex items-center justify-center gap-2 text-2xl sm:text-3xl mb-2 animate-pulse">
+                            <span>💄</span>
+                            <span>👑</span>
+                            <span>🌸</span>
+                            <span>💅</span>
+                        </div>
+                        <p class="font-script text-3xl sm:text-4xl text-[#5C2232] leading-tight">
+                            ¡Sorpresa para ti!
+                        </p>
+                        <p class="text-xs sm:text-sm font-medium text-[#7A5C61] mt-1 px-4">
+                            Toca el fondo de la caja para descubrir tus fotos
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aviso que aparece tras abrir la caja para tocar el fondo -->
+        <div id="tap-background-prompt" class="hidden mt-6 p-4 rounded-2xl bg-white/90 border-2 border-[#C5A059] shadow-lg max-w-md mx-auto animate-bounce cursor-pointer">
+            <p class="font-playfair text-base sm:text-lg font-bold text-[#5C2232]">
+                ✨ ¡Mira el fondo de tu regalo, los globos y tus detalles! ✨
+            </p>
+            <p class="text-xs sm:text-sm text-[#7A5C61] mt-1 font-medium">
+                👆 Toca el fondo de la caja o la pantalla para ver tus fotos
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ======================================================================
+         ETAPA 4: GALERÍA DE FOTOS CON FRASES ESPECIALES PARA ADREANA
+         ====================================================================== -->
+    <section id="glam-gallery-screen" class="hidden stage-container flex-col items-center justify-center min-h-[88vh] w-full max-w-4xl text-center px-4 py-6">
+        
+        <!-- Frase superior solicitada -->
+        <div class="mb-6 space-y-2 bg-white/80 backdrop-blur-sm px-6 py-5 rounded-2xl border border-[#E8D5B5] shadow-sm max-w-2xl">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#C5A059] font-semibold">Para una mujer extraordinaria</span>
+            <h2 class="font-playfair text-2xl sm:text-4xl font-bold text-[#5C2232] tracking-wide leading-snug">
+                PORQUE TE MERECES LO MEJOR DEL MUNDO
+            </h2>
+            <div class="pt-2">
+                <button id="btn-upload-all-photos" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDF8F5] hover:bg-[#F4D8DC]/50 border border-[#C5A059] text-xs sm:text-sm font-medium text-[#5C2232] transition shadow-sm cursor-pointer">
+                    <span>📸 Seleccionar las 3 fotos de Adreana</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Fotos de Adreana en marcos elegantes (editables al hacer clic) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-3xl mb-8 justify-items-center">
+            
+            <!-- Foto 1 -->
+            <div class="polaroid-card w-full max-w-[250px] -rotate-2 cursor-pointer group" onclick="triggerGalleryPhotoUpload(0)" title="Toca para cambiar esta foto">
+                <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                    <img id="glam-photo-0" 
+                         src="image_1ce71f.jpg" 
+                         onerror="this.src='https://placehold.co/400x400/F4D8DC/5C2232?text=Adreana+1'"
+                         alt="Foto de Adreana 1" 
+                         class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                        📷 Cambiar foto
+                    </div>
+                </div>
+                <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                    Tu sonrisa ilumina todo
+                </p>
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="polaroid-card w-full max-w-[250px] rotate-1 cursor-pointer group" onclick="triggerGalleryPhotoUpload(1)" title="Toca para cambiar esta foto">
+                <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                    <img id="glam-photo-1" 
+                         src="image_1ce762.jpg" 
+                         onerror="this.src='https://placehold.co/400x400/E8D5B5/5C2232?text=Adreana+2'"
+                         alt="Foto de Adreana 2" 
+                         class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                        📷 Cambiar foto
+                    </div>
+                </div>
+                <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                    Siempre radiante
+                </p>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="polaroid-card w-full max-w-[250px] -rotate-1 cursor-pointer group" onclick="triggerGalleryPhotoUpload(2)" title="Toca para cambiar esta foto">
+                <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                    <img id="glam-photo-2" 
+                         src="image_1cea2a.jpg" 
+                         onerror="this.src='https://placehold.co/400x400/F4D8DC/5C2232?text=Adreana+3'"
+                         alt="Foto de Adreana 3" 
+                         class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                        📷 Cambiar foto
+                    </div>
+                </div>
+                <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                    Única y especial
+                </p>
+            </div>
+
+        </div>
+
+        <input type="file" id="gallery-photo-upload-input" accept="image/*" class="hidden">
+        <input type="file" id="gallery-multi-photo-input" accept="image/*" multiple class="hidden">
+
+        <!-- Frase inferior solicitada -->
+        <div class="mb-7 bg-white/85 backdrop-blur-sm px-6 py-5 rounded-2xl border border-[#C5A059]/60 shadow-sm max-w-2xl">
+            <p class="font-serif-elegant italic text-2xl sm:text-3xl text-[#5C2232] font-semibold leading-relaxed">
+                “Que hoy y siempre te sobren motivos para sonreír y ser feliz”
+            </p>
+        </div>
+
+        <!-- Botón para continuar finalmente a la carta de cumpleaños -->
+        <button id="btn-gallery-to-envelope" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#5C2232] to-[#8E354A] hover:from-[#4A1A27] hover:to-[#78293C] text-[#FFFDFB] font-medium text-base shadow-xl shadow-[#5C2232]/25 transition transform hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2">
+            <span>💌 Leer tu carta de cumpleaños</span>
+        </button>
+
+    </section>
+
+    <!-- ======================================================================
+         ETAPA 5: SOBRE CERRADO DECORADO (OCULTO INICIALMENTE)
+         ====================================================================== -->
+    <main id="envelope-screen" class="hidden envelope-scene flex-col items-center justify-center min-h-[85vh] w-full max-w-lg text-center">
+        
+        <div class="mb-8 space-y-2 animate-fade-in">
+            <span class="uppercase tracking-[0.25em] text-xs font-medium text-[#B76E79]">Una sorpresa especial para ti</span>
+            <h2 class="font-script text-5xl sm:text-6xl text-[#5C2232]">Para <span class="recipient-name">Adreana</span></h2>
+        </div>
+
+        <!-- Sobre Interactivo -->
+        <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir carta de cumpleaños para Adreana">
+            <!-- Solapa superior -->
+            <div class="envelope-flap"></div>
+            
+            <!-- Vista previa de la carta interior -->
+            <div class="envelope-card-preview">
+                <p class="font-script text-3xl text-[#5C2232]">¡Feliz Cumpleaños!</p>
+                <div class="w-12 h-[1px] bg-[#C5A059] my-2"></div>
+                <p class="font-serif-elegant italic text-sm text-[#7A5C61]">Para Adreana, con todo mi amor...</p>
+            </div>
+
+            <!-- Bolsillo frontal del sobre -->
+            <div class="envelope-pocket"></div>
+            <div class="envelope-bottom"></div>
+
+            <!-- Sello de Lacre -->
+            <div class="wax-seal wax-seal-pulse" title="Haz clic para abrir">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+        </div>
+
+        <p id="envelope-hint" class="mt-8 text-sm text-[#7A5C61] tracking-wide flex items-center gap-2 animate-bounce">
+            <span>Toca el sello para abrir tu carta</span>
+        </p>
+    </main>
+
+    <!-- ======================================================================
+         2. CARTA DESPLEGADA (CONTENIDO PRINCIPAL)
+         ====================================================================== -->
+    <article id="letter-screen" class="letter-container w-full max-w-3xl my-4 sm:my-8">
+        
+        <!-- Barra superior discreta para personalizar rápidamente -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-2 text-xs text-[#7A5C61]">
+            <button id="close-envelope-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#E8D5B5] text-[#5C2232] transition shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Cerrar sobre
+            </button>
+            <span class="italic bg-white/70 px-3 py-1 rounded-full border border-[#F4D8DC]">
+                💡 Tip: Haz clic sobre cualquier texto o foto para personalizarlo
+            </span>
+        </div>
+
+        <!-- Hoja de Papel Elegante -->
+        <div class="paper-sheet rounded-2xl p-3 sm:p-6 md:p-8">
+            <div class="paper-inner-border rounded-xl p-6 sm:p-10 md:p-12">
+                
+                <!-- Adornos de esquina dorados -->
+                <div class="corner-ornament corner-tl"></div>
+                <div class="corner-ornament corner-tr"></div>
+                <div class="corner-ornament corner-bl"></div>
+                <div class="corner-ornament corner-br"></div>
+
+                <!-- Encabezado de la Carta -->
+                <header class="text-center mb-8 sm:mb-10">
+                    <p class="uppercase tracking-[0.28em] text-xs font-semibold text-[#C5A059] mb-2" contenteditable="true">
+                        Hoy celebramos tu vida
+                    </p>
+                    <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#5C2232] leading-tight">
+                        ¡Feliz Cumpleaños, <span class="recipient-name" contenteditable="true">Adreana</span>!
+                    </h2>
+                    <div class="flex items-center justify-center gap-3 mt-4">
+                        <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#C5A059]"></span>
+                        <span class="text-[#B76E79] text-lg">♥</span>
+                        <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#C5A059]"></span>
+                    </div>
+                </header>
+
+                <!-- Cuerpo del Mensaje Emotivo (Personalizable) -->
+                <section class="font-serif-elegant text-xl sm:text-2xl leading-relaxed text-[#3D2B2E] space-y-6 text-justify sm:text-left">
+                    <p contenteditable="true">
+                        Querida <strong class="text-[#5C2232] font-semibold">Adreana</strong>,
+                    </p>
+                    <p contenteditable="true">
+                        Hoy es uno de mis días favoritos del año porque el mundo celebra la llegada de la persona que ilumina mis días. No existen palabras suficientes para agradecerte por cada sonrisa compartida, por tu ternura infinita y por hacer que cada momento a tu lado se sienta como un hogar.
+                    </p>
+                    <p contenteditable="true">
+                        Admiro profundamente la persona que eres: tu corazón noble, tu fuerza y esa magia única con la que transformas lo cotidiano en recuerdos inolvidables. En este nuevo año de vida, deseo que cada uno de tus sueños encuentre el camino para hacerse realidad, y prometo estar ahí, tomando tu mano, para celebrar cada paso.
+                    </p>
+                    <p contenteditable="true">
+                        Que la vida te regale tanta felicidad como la que tú me das a mí cada día. ¡Feliz vuelta al sol, Adreana!
+                    </p>
+                </section>
+
+                <!-- Firma -->
+                <div class="mt-8 sm:mt-10 text-right">
+                    <p class="font-serif-elegant italic text-lg text-[#7A5C61]" contenteditable="true">Con todo mi corazón,</p>
+                    <p class="font-script text-4xl sm:text-5xl text-[#5C2232] mt-1" contenteditable="true">[Tu Nombre]</p>
+                </div>
+
+                <!-- Separador Ornamental -->
+                <div class="my-10 sm:my-12 flex items-center justify-center gap-4">
+                    <div class="h-[1px] flex-1 bg-[#E8D5B5]"></div>
+                    <span class="uppercase tracking-[0.2em] text-xs font-medium text-[#B76E79]">Nuestros Recuerdos</span>
+                    <div class="h-[1px] flex-1 bg-[#E8D5B5]"></div>
+                </div>
+
+                <!-- ==========================================================
+                     3. SECCIÓN DE RECUERDOS ESTILO POLAROID
+                     ========================================================== -->
+                <section aria-label="Galería de recuerdos" class="mb-12">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 items-center justify-items-center">
+                        
+                        <!-- Polaroid 1 -->
+                        <div class="polaroid-card w-full max-w-[240px] -rotate-2 cursor-pointer group" onclick="triggerPhotoUpload(0)" title="Haz clic para cambiar esta foto">
+                            <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                                <img id="photo-0" 
+                                     src="image_1ce71f.jpg" 
+                                     onerror="this.src='https://placehold.co/400x400/F4D8DC/5C2232?text=Foto+1'"
+                                     alt="Recuerdo especial 1" 
+                                     class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                                    📷 Cambiar foto
+                                </div>
+                            </div>
+                            <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                                Tu sonrisa ilumina todo
+                            </p>
+                        </div>
+
+                        <!-- Polaroid 2 -->
+                        <div class="polaroid-card w-full max-w-[240px] rotate-2 cursor-pointer group" onclick="triggerPhotoUpload(1)" title="Haz clic para cambiar esta foto">
+                            <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                                <img id="photo-1" 
+                                     src="image_1ce762.jpg" 
+                                     onerror="this.src='https://placehold.co/400x400/E8D5B5/5C2232?text=Foto+2'"
+                                     alt="Recuerdo especial 2" 
+                                     class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                                    📷 Cambiar foto
+                                </div>
+                            </div>
+                            <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                                Siempre radiante
+                            </p>
+                        </div>
+
+                        <!-- Polaroid 3 -->
+                        <div class="polaroid-card w-full max-w-[240px] -rotate-1 cursor-pointer group" onclick="triggerPhotoUpload(2)" title="Haz clic para cambiar esta foto">
+                            <div class="aspect-square w-full overflow-hidden bg-[#F9EFEF] rounded-sm relative">
+                                <img id="photo-2" 
+                                     src="image_1cea2a.jpg" 
+                                     onerror="this.src='https://placehold.co/400x400/F4D8DC/5C2232?text=Foto+3'"
+                                     alt="Recuerdo especial 3" 
+                                     class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-medium">
+                                    📷 Cambiar foto
+                                </div>
+                            </div>
+                            <p class="font-script text-2xl text-center text-[#5C2232] mt-3" onclick="event.stopPropagation()" contenteditable="true">
+                                Única y especial
+                            </p>
+                        </div>
+
+                    </div>
+                    <!-- Input oculto para subir fotos locales del usuario -->
+                    <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                </section>
+
+                <!-- ==========================================================
+                     4. SECCIÓN INTERACTIVA: PEDIR UN DESEO / SOPLAR LA VELA
+                     ========================================================== -->
+                <section class="bg-gradient-to-b from-[#FDF8F5] to-[#F4D8DC]/40 rounded-2xl p-6 sm:p-8 border border-[#E8D5B5] text-center relative overflow-hidden">
+                    
+                    <h3 class="font-serif-elegant text-2xl sm:text-3xl font-semibold text-[#5C2232] mb-2">
+                        Cierra los ojos y pide un deseo
+                    </h3>
+                    <p id="wish-subtitle" class="text-sm text-[#7A5C61] mb-6">
+                        Cuando estés listo/a, presiona el botón para soplar tu vela de cumpleaños
+                    </p>
+
+                    <!-- Ilustración minimalista de Vela de Cumpleaños -->
+                    <div class="flex flex-col items-center justify-center my-4 select-none">
+                        <!-- Humo al apagarse -->
+                        <div id="candle-smoke" class="smoke-puff text-gray-400 text-lg mb-1">☁️</div>
+                        <!-- Llama -->
+                        <div id="candle-flame" class="candle-flame mb-1"></div>
+                        <!-- Mecha -->
+                        <div class="w-[2px] h-2.5 bg-[#3D2B2E]"></div>
+                        <!-- Cuerpo de la vela -->
+                        <div class="w-6 h-16 rounded-t-md bg-gradient-to-r from-[#FFFDFB] via-[#F4D8DC] to-[#E5B8C0] border border-[#C5A059]/40 shadow-inner relative overflow-hidden">
+                            <div class="w-full h-2 bg-[#C5A059]/30 mt-3 -rotate-12 scale-125"></div>
+                            <div class="w-full h-2 bg-[#C5A059]/30 mt-3 -rotate-12 scale-125"></div>
+                            <div class="w-full h-2 bg-[#C5A059]/30 mt-3 -rotate-12 scale-125"></div>
+                        </div>
+                        <!-- Base dorada -->
+                        <div class="w-16 h-2.5 rounded-full bg-gradient-to-r from-[#C5A059] via-[#E8D5B5] to-[#C5A059] shadow-sm"></div>
+                    </div>
+
+                    <!-- Mensaje tras pedir el deseo (oculto inicialmente) -->
+                    <div id="wish-granted-message" class="hidden my-4 p-4 rounded-xl bg-white/80 border border-[#C5A059]/50 animate-fade-in">
+                        <p class="font-script text-3xl sm:text-4xl text-[#5C2232]">✨ ¡Deseo enviado al universo! ✨</p>
+                        <p class="font-serif-elegant text-lg text-[#3D2B2E] mt-1">
+                            Que todos tus anhelos se cumplan hoy y siempre. ¡Te amo infinito!
+                        </p>
+                    </div>
+
+                    <!-- Botón Interactivo -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <button id="blow-candle-btn" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#5C2232] to-[#8E354A] hover:from-[#4A1A27] hover:to-[#78293C] text-[#FFFDFB] font-medium tracking-wide shadow-lg shadow-[#5C2232]/25 transform transition active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <span>✨ Pedir un deseo y soplar la vela</span>
+                        </button>
+                        
+                        <button id="relight-candle-btn" class="hidden px-4 py-2 rounded-full bg-white hover:bg-[#FDF8F5] text-[#5C2232] border border-[#C5A059] text-xs font-medium transition cursor-pointer">
+                            🕯️ Encender vela de nuevo
+                        </button>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+    </article>
+
+    <!-- ======================================================================
+         JAVASCRIPT: ANIMACIONES, INTERACTIVIDAD Y EFECTOS VISUALES
+         ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referencias Etapa 1 & 2 (Pastel y Celebración para Adreana)
+            const cakeCelebrationScreen = document.getElementById('cake-celebration-screen');
+            const stage1Header = document.getElementById('stage1-header');
+            const stage2Header = document.getElementById('stage2-header');
+            const stage2Subtitle = document.getElementById('stage2-subtitle');
+            const cakeVisualWrapper = document.getElementById('cake-visual-wrapper');
+            const cakeProgressBar = document.getElementById('cake-progress-bar');
+
+            const layerSponge = document.getElementById('layer-sponge');
+            const layerCream = document.getElementById('layer-cream');
+            const layerDecor = document.getElementById('layer-decor');
+            const layerCandle = document.getElementById('layer-candle');
+
+            const btnStepSponge = document.getElementById('btn-step-sponge');
+            const btnStepCream = document.getElementById('btn-step-cream');
+            const btnStepDecor = document.getElementById('btn-step-decor');
+            const stage1Controls = document.getElementById('stage1-controls');
+            const stage2Controls = document.getElementById('stage2-controls');
+
+            const btnStage2Blow = document.getElementById('btn-stage2-blow');
+            const btnGoToEnvelope = document.getElementById('btn-go-to-envelope');
+            const stageCandleFlame = document.getElementById('stage-candle-flame');
+            const stageCandleSmoke = document.getElementById('stage-candle-smoke');
+            const stage2WishAlert = document.getElementById('stage2-wish-alert');
+
+            // Referencias Etapa 3 & 4 (Caja de regalo, Globos/Maquillaje y Galería)
+            const celebrationSkyLayer = document.getElementById('celebration-sky-layer');
+            const giftBoxScreen = document.getElementById('gift-box-screen');
+            const giftBoxTrigger = document.getElementById('gift-box-trigger');
+            const giftBoxWrapper = document.getElementById('gift-box-wrapper');
+            const giftInstructionText = document.getElementById('gift-instruction-text');
+            const tapBackgroundPrompt = document.getElementById('tap-background-prompt');
+
+            const glamGalleryScreen = document.getElementById('glam-gallery-screen');
+            const galleryPhotoInput = document.getElementById('gallery-photo-upload-input');
+            const galleryMultiPhotoInput = document.getElementById('gallery-multi-photo-input');
+            const btnUploadAllPhotos = document.getElementById('btn-upload-all-photos');
+            const btnGalleryToEnvelope = document.getElementById('btn-gallery-to-envelope');
+            let currentGalleryPhotoIndex = 0;
+            let isGiftOpened = false;
+            let canTapBackgroundForGallery = false;
+
+            // Cargar fotos guardadas previamente en localStorage si existen
+            function applyPhotoToSlot(index, dataUrl) {
+                const imgEl = document.getElementById(`glam-photo-${index}`);
+                const letterImgEl = document.getElementById(`photo-${index}`);
+                if (imgEl) imgEl.src = dataUrl;
+                if (letterImgEl) letterImgEl.src = dataUrl;
+            }
+
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const saved = localStorage.getItem(`adreana_photo_${i}`);
+                    if (saved) applyPhotoToSlot(i, saved);
+                } catch (err) {}
+            }
+
+            // Referencias Etapa 5 (Sobre y Carta)
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelope = document.getElementById('envelope');
+            const letterScreen = document.getElementById('letter-screen');
+            const closeEnvelopeBtn = document.getElementById('close-envelope-btn');
+            const particlesContainer = document.getElementById('floating-particles');
+            const photoInput = document.getElementById('photo-upload-input');
+            const blowCandleBtn = document.getElementById('blow-candle-btn');
+            const relightCandleBtn = document.getElementById('relight-candle-btn');
+            const candleFlame = document.getElementById('candle-flame');
+            const candleSmoke = document.getElementById('candle-smoke');
+            const wishSubtitle = document.getElementById('wish-subtitle');
+            const wishMessage = document.getElementById('wish-granted-message');
+
+            let isEnvelopeOpen = false;
+            let currentPhotoIndex = 0;
+
+            /* ------------------------------------------------------------------
+               0A. LÓGICA DE ETAPA 1 & 2 (CONSTRUCCIÓN DEL PASTEL -> ADREANA)
+               ------------------------------------------------------------------ */
+            btnStepSponge.addEventListener('click', () => {
+                layerSponge.classList.add('built');
+                cakeProgressBar.style.width = '33%';
+                btnStepSponge.disabled = true;
+                btnStepSponge.classList.add('opacity-50', 'cursor-not-allowed');
+
+                btnStepCream.disabled = false;
+                btnStepCream.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-white/70', 'text-[#7A5C61]');
+                btnStepCream.classList.add('bg-gradient-to-r', 'from-[#5C2232]', 'to-[#8E354A]', 'text-white', 'shadow-md');
+            });
+
+            btnStepCream.addEventListener('click', () => {
+                layerCream.classList.add('built');
+                cakeProgressBar.style.width = '66%';
+                btnStepCream.disabled = true;
+                btnStepCream.classList.add('opacity-50', 'cursor-not-allowed');
+
+                btnStepDecor.disabled = false;
+                btnStepDecor.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-white/70', 'text-[#7A5C61]');
+                btnStepDecor.classList.add('bg-gradient-to-r', 'from-[#C5A059]', 'to-[#B08940]', 'text-white', 'shadow-md');
+            });
+
+            btnStepDecor.addEventListener('click', () => {
+                layerDecor.classList.add('built');
+                setTimeout(() => {
+                    layerCandle.classList.add('built');
+                }, 250);
+
+                cakeProgressBar.style.width = '100%';
+                cakeVisualWrapper.classList.add('cake-glow');
+
+                setTimeout(() => {
+                    stage1Header.classList.add('hidden');
+                    stage1Controls.classList.add('hidden');
+                    stage2Header.classList.remove('hidden');
+                    stage2Controls.classList.remove('hidden');
+                    launchCelebrationFireworks();
+                }, 600);
+            });
+
+            btnStage2Blow.addEventListener('click', () => {
+                stageCandleFlame.classList.add('blown-out');
+                stageCandleSmoke.classList.remove('active');
+                void stageCandleSmoke.offsetWidth;
+                stageCandleSmoke.classList.add('active');
+
+                btnStage2Blow.classList.add('hidden');
+                stage2Subtitle.classList.add('hidden');
+                stage2WishAlert.classList.remove('hidden');
+                launchCelebrationFireworks();
+            });
+
+            // Pasar de Etapa 2 (Pastel) a Etapa 3 (Caja de regalo "Para ti, preciosa")
+            btnGoToEnvelope.addEventListener('click', () => {
+                cakeCelebrationScreen.style.opacity = '0';
+                cakeCelebrationScreen.style.transform = 'translateY(-25px) scale(0.96)';
+
+                setTimeout(() => {
+                    cakeCelebrationScreen.classList.add('hidden');
+                    giftBoxScreen.classList.remove('hidden');
+                    giftBoxScreen.classList.add('flex');
+                    giftBoxScreen.style.opacity = '0';
+                    giftBoxScreen.style.transform = 'translateY(20px)';
+
+                    void giftBoxScreen.offsetWidth;
+                    giftBoxScreen.style.opacity = '1';
+                    giftBoxScreen.style.transform = 'translateY(0)';
+                }, 550);
+            });
+
+            /* ------------------------------------------------------------------
+               0B. LÓGICA DE ETAPA 3 (CAJA DE REGALO -> GLOBOS + MAQUILLAJE -> FOTOS)
+               ------------------------------------------------------------------ */
+            function spawnBalloonsAndMakeup() {
+                const balloonColors = [
+                    'radial-gradient(circle at 30% 30%, #FF9EBB, #E05780)',
+                    'radial-gradient(circle at 30% 30%, #FFE082, #C5A059)',
+                    'radial-gradient(circle at 30% 30%, #F8BBD0, #B76E79)',
+                    'radial-gradient(circle at 30% 30%, #E1BEE7, #9C27B0)',
+                    'radial-gradient(circle at 30% 30%, #FFCDD2, #C62828)'
+                ];
+
+                // Generar muchos globos subiendo por toda la pantalla
+                for (let i = 0; i < 28; i++) {
+                    setTimeout(() => {
+                        const balloon = document.createElement('div');
+                        balloon.className = 'floating-balloon';
+                        balloon.style.left = `${Math.random() * 94}%`;
+                        balloon.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                        const scale = 0.75 + Math.random() * 0.55;
+                        balloon.style.transform = `scale(${scale})`;
+                        balloon.style.animationDuration = `${5.5 + Math.random() * 4.5}s`;
+                        celebrationSkyLayer.appendChild(balloon);
+
+                        setTimeout(() => balloon.remove(), 10500);
+                    }, i * 110);
+                }
+
+                // Generar artículos femeninos de belleza y maquillaje flotando en el fondo
+                const glamIcons = ['💄', '💋', '💅', '🪞', '👛', '👑', '🌸', '✨', '🧴', '💍', '🎀', '💖'];
+                for (let i = 0; i < 30; i++) {
+                    const item = document.createElement('span');
+                    item.className = 'floating-glam-item';
+                    item.textContent = glamIcons[i % glamIcons.length];
+                    item.style.left = `${2 + Math.random() * 94}%`;
+                    item.style.fontSize = `${24 + Math.random() * 20}px`;
+                    item.style.animationDuration = `${8 + Math.random() * 8}s`;
+                    item.style.animationDelay = `${Math.random() * 4}s`;
+                    celebrationSkyLayer.appendChild(item);
+                }
+            }
+
+            function handleOpenGiftBox(e) {
+                if (e) e.stopPropagation();
+                if (isGiftOpened) return;
+                isGiftOpened = true;
+
+                giftBoxWrapper.classList.add('opened');
+                giftInstructionText.textContent = '¡Feliz cumpleaños, preciosa!';
+                launchCelebrationFireworks();
+                spawnBalloonsAndMakeup();
+
+                setTimeout(() => {
+                    tapBackgroundPrompt.classList.remove('hidden');
+                    canTapBackgroundForGallery = true;
+                }, 850);
+            }
+
+            giftBoxTrigger.addEventListener('click', handleOpenGiftBox);
+            giftBoxTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleOpenGiftBox(e);
+                }
+            });
+
+            // Permitir tocar el fondo de la caja (o el fondo de la pantalla) para pasar a las fotos de Adreana
+            function goToGlamGallery() {
+                if (!canTapBackgroundForGallery) return;
+                canTapBackgroundForGallery = false;
+
+                giftBoxScreen.style.opacity = '0';
+                giftBoxScreen.style.transform = 'scale(0.95) translateY(-20px)';
+
+                setTimeout(() => {
+                    giftBoxScreen.classList.add('hidden');
+                    glamGalleryScreen.classList.remove('hidden');
+                    glamGalleryScreen.classList.add('flex');
+                    glamGalleryScreen.style.opacity = '0';
+                    glamGalleryScreen.style.transform = 'translateY(25px)';
+
+                    void glamGalleryScreen.offsetWidth;
+                    glamGalleryScreen.style.opacity = '1';
+                    glamGalleryScreen.style.transform = 'translateY(0)';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 550);
+            }
+
+            document.body.addEventListener('click', (e) => {
+                if (canTapBackgroundForGallery) {
+                    goToGlamGallery();
+                }
+            });
+
+            // Subida de fotos personalizadas en la galería de Adreana
+            window.triggerGalleryPhotoUpload = function(index) {
+                currentGalleryPhotoIndex = index;
+                galleryPhotoInput.click();
+            };
+
+            galleryPhotoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    applyPhotoToSlot(currentGalleryPhotoIndex, event.target.result);
+                    try {
+                        localStorage.setItem(`adreana_photo_${currentGalleryPhotoIndex}`, event.target.result);
+                    } catch (err) {}
+                };
+                reader.readAsDataURL(file);
+                galleryPhotoInput.value = '';
+            });
+
+            // Selección múltiple de las 3 fotos de Adreana en un solo paso
+            btnUploadAllPhotos.addEventListener('click', (e) => {
+                e.stopPropagation();
+                galleryMultiPhotoInput.click();
+            });
+
+            galleryMultiPhotoInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files).slice(0, 3);
+                files.forEach((file, idx) => {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        applyPhotoToSlot(idx, event.target.result);
+                        try {
+                            localStorage.setItem(`adreana_photo_${idx}`, event.target.result);
+                        } catch (err) {}
+                    };
+                    reader.readAsDataURL(file);
+                });
+                galleryMultiPhotoInput.value = '';
+            });
+
+            // Pasar de la galería de fotos al sobre de la carta
+            btnGalleryToEnvelope.addEventListener('click', () => {
+                glamGalleryScreen.style.opacity = '0';
+                glamGalleryScreen.style.transform = 'translateY(-25px) scale(0.96)';
+
+                setTimeout(() => {
+                    glamGalleryScreen.classList.add('hidden');
+                    envelopeScreen.classList.remove('hidden');
+                    envelopeScreen.classList.add('flex');
+                    envelopeScreen.style.opacity = '0';
+                    envelopeScreen.style.transform = 'translateY(20px)';
+
+                    void envelopeScreen.offsetWidth;
+                    envelopeScreen.style.opacity = '1';
+                    envelopeScreen.style.transform = 'translateY(0)';
+                }, 550);
+            });
+
+            /* ------------------------------------------------------------------
+               1. PARTÍCULAS FLOTANTES DE FONDO (CORAZONES Y DESTELLOS)
+               ------------------------------------------------------------------ */
+            function createFloatingParticles() {
+                const symbols = ['♥', '✦', '❀', '✧'];
+                const colors = ['#F4D8DC', '#E8D5B5', '#D9A7B0', '#C5A059'];
+
+                for (let i = 0; i < 18; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'particle';
+                    span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    span.style.left = `${Math.random() * 100}%`;
+                    span.style.fontSize = `${12 + Math.random() * 14}px`;
+                    span.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    span.style.animationDuration = `${12 + Math.random() * 14}s`;
+                    span.style.animationDelay = `${Math.random() * 10}s`;
+                    particlesContainer.appendChild(span);
+                }
+            }
+            createFloatingParticles();
+
+            /* ------------------------------------------------------------------
+               2. APERTURA Y CIERRE DEL SOBRE 3D
+               ------------------------------------------------------------------ */
+            function openEnvelope() {
+                if (isEnvelopeOpen) return;
+                isEnvelopeOpen = true;
+                envelope.classList.add('open');
+
+                // Confeti suave al abrir el sobre
+                setTimeout(() => {
+                    if (typeof confetti === 'function') {
+                        confetti({
+                            particleCount: 55,
+                            spread: 70,
+                            origin: { y: 0.6 },
+                            colors: ['#C5A059', '#F4D8DC', '#B76E79', '#5C2232']
+                        });
+                    }
+                }, 400);
+
+                // Transición hacia la carta completa
+                setTimeout(() => {
+                    envelopeScreen.style.opacity = '0';
+                    envelopeScreen.style.transform = 'scale(0.95) translateY(-20px)';
+                    
+                    setTimeout(() => {
+                        envelopeScreen.style.display = 'none';
+                        letterScreen.style.display = 'block';
+                        // Forzar reflow para activar animación de entrada
+                        void letterScreen.offsetWidth;
+                        letterScreen.classList.add('visible');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 550);
+                }, 950);
+            }
+
+            function closeEnvelope() {
+                isEnvelopeOpen = false;
+                letterScreen.classList.remove('visible');
+                
+                setTimeout(() => {
+                    letterScreen.style.display = 'none';
+                    envelope.classList.remove('open');
+                    envelopeScreen.style.display = 'flex';
+                    
+                    void envelopeScreen.offsetWidth;
+                    envelopeScreen.style.opacity = '1';
+                    envelopeScreen.style.transform = 'scale(1) translateY(0)';
+                }, 500);
+            }
+
+            envelope.addEventListener('click', openEnvelope);
+            envelope.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+            closeEnvelopeBtn.addEventListener('click', closeEnvelope);
+
+            /* ------------------------------------------------------------------
+               3. SINCRONIZACIÓN AUTOMÁTICA DEL NOMBRE DEL DESTINATARIO
+               ------------------------------------------------------------------ */
+            const nameElements = document.querySelectorAll('.recipient-name');
+            nameElements.forEach(el => {
+                el.addEventListener('input', (e) => {
+                    const newValue = e.target.textContent;
+                    nameElements.forEach(other => {
+                        if (other !== e.target) {
+                            other.textContent = newValue;
+                        }
+                    });
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               4. PERSONALIZACIÓN DE FOTOS EN MARCOS POLAROID
+               ------------------------------------------------------------------ */
+            window.triggerPhotoUpload = function(index) {
+                currentPhotoIndex = index;
+                photoInput.click();
+            };
+
+            photoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imgEl = document.getElementById(`photo-${currentPhotoIndex}`);
+                    if (imgEl) {
+                        imgEl.src = event.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+                // Limpiar input para permitir seleccionar la misma foto de nuevo si se desea
+                photoInput.value = '';
+            });
+
+            /* ------------------------------------------------------------------
+               5. INTERACCIÓN DE SOPLAR LA VELA Y FUEGOS ARTIFICIALES / CONFETI
+               ------------------------------------------------------------------ */
+            function launchCelebrationFireworks() {
+                if (typeof confetti !== 'function') return;
+
+                const duration = 3200;
+                const animationEnd = Date.now() + duration;
+                const colors = ['#C5A059', '#F4D8DC', '#B76E79', '#5C2232', '#FFD166'];
+
+                // Explosión inicial central
+                confetti({
+                    particleCount: 90,
+                    spread: 100,
+                    origin: { y: 0.65 },
+                    colors: colors
+                });
+
+                // Ráfagas laterales tipo fuegos artificiales
+                const interval = setInterval(() => {
+                    const timeLeft = animationEnd - Date.now();
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    const particleCount = 35 * (timeLeft / duration);
+                    confetti({
+                        particleCount,
+                        angle: 60,
+                        spread: 65,
+                        origin: { x: 0.1, y: 0.6 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount,
+                        angle: 120,
+                        spread: 65,
+                        origin: { x: 0.9, y: 0.6 },
+                        colors: colors
+                    });
+                }, 350);
+            }
+
+            blowCandleBtn.addEventListener('click', () => {
+                // Apagar llama y mostrar humo
+                candleFlame.classList.add('blown-out');
+                candleSmoke.classList.remove('active');
+                void candleSmoke.offsetWidth;
+                candleSmoke.classList.add('active');
+
+                // Actualizar textos y botones
+                blowCandleBtn.classList.add('hidden');
+                wishSubtitle.classList.add('hidden');
+                wishMessage.classList.remove('hidden');
+                relightCandleBtn.classList.remove('hidden');
+
+                // Celebración visual
+                launchCelebrationFireworks();
+            });
+
+            relightCandleBtn.addEventListener('click', () => {
+                candleFlame.classList.remove('blown-out');
+                candleSmoke.classList.remove('active');
+                
+                wishMessage.classList.add('hidden');
+                relightCandleBtn.classList.add('hidden');
+                wishSubtitle.classList.remove('hidden');
+                blowCandleBtn.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
